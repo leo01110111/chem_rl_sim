@@ -1,0 +1,30 @@
+# bmild/nerf config for realsense_data/full_scale.db3 (see tools/nerf/realsense_to_llff.py)
+# Run from the repo root:
+#   ~/miniconda3/envs/nerf/bin/python tools/nerf/run_nerf_tf2.py --config tools/nerf/configs/full_scale.txt
+expname = full_scale
+basedir = ./data/nerf/logs
+datadir = ./data/nerf/full_scale
+dataset_type = llff
+
+factor = 2
+llffhold = 8
+
+# Euclidean (not NDC) rays so near/far and depth stay proportional to metres;
+# tools/nerf/metric.py maps NeRF units back to metres.
+no_ndc = True
+# sample linearly in inverse depth: the bench is 0.4-1 m away but far bound is ~4 m
+lindisp = True
+
+N_rand = 2048
+N_samples = 64
+N_importance = 128
+chunk = 65536
+netchunk = 131072
+
+use_viewdirs = True
+raw_noise_std = 1e0
+
+i_weights = 10000
+i_img = 2000
+i_testset = 50000
+i_video = 100000

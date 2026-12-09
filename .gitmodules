@@ -1,3 +1,6 @@
 [submodule "third_party/urgantry_sim"]
 	path = third_party/urgantry_sim
 	url = https://github.com/leo01110111/urgantry_sim
+[submodule "third_party/nerf"]
+	path = third_party/nerf
+	url = https://github.com/bmild/nerf
